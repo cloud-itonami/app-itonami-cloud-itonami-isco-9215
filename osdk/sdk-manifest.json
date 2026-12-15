@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-921-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco9215",
+  "ontologySha256": "8bb848313bb289a9681a87baf8c4495cada2f8d3c6a488d8aed3fc7e9906b018",
+  "ontologyMetadataSha256": "51f33276a98e04ae9dffa790b92d6e60d192980c9d0507eadca4834174851acf",
+  "sdkTreeSha256": "2780929e58c00a6cbedd1d8a9aac7aa0957c56a02a14de081acbd848cbde85aa",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ffe12be2a67d9214497c7406d06617792d6b1095e83154860fcd301fba337d6d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "fc9b08ec30eb8843147e6c6ba274ac1d115e94948a44247abb9f27e6432efe6d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "97b6615af0e83e810e0beb611e883b0bf0d3ed06728186ea50bd460e298d6757"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorDecision.ts",
+      "sha256": "3837d1746ca8b2716ff65c66b013fa5552ed76368d6fc26797f64b92fe824a6c"
+    },
+    {
+      "path": "sdk/ontology/actions/assignCrewToSite.ts",
+      "sha256": "0a052066cf5036e01a31ae65cda67090cdf68c5806f71461910932accf2a47ca"
+    },
+    {
+      "path": "sdk/ontology/actions/createSupplyOrder.ts",
+      "sha256": "c3fcf5b93b90b84701b84b16ed66b2ac433f8924a6ed1177c8af88df5989335b"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateActorRun.ts",
+      "sha256": "36c47f43a3f73213d751e551f2bfb4654e48c339b09a57b5e1db0e1d5230b3b7"
+    },
+    {
+      "path": "sdk/ontology/actions/recordSafetyObservation.ts",
+      "sha256": "cb79e8ad17028ed22bc6938f2e6ca3921b37485b2ae3ced151058690dd22076e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "58e8e3b743132ee77d39e22960b84e1e689d3bd274bbfb26c1b98b1de3779e47"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "47e42a44d61c1ef1091c004b3d259757b92a575cad9a95d560aae699adf92252"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorRun.ts",
+      "sha256": "78e3dc9d87d126e98ef9e1c989b2f80c7b88c3a89e57dca31243cddaa953ba73"
+    },
+    {
+      "path": "sdk/ontology/objects/CrewRecord.ts",
+      "sha256": "c1d6e50bf82459134bcb9205cb11ef78f8398704280220923d36d64505578e02"
+    },
+    {
+      "path": "sdk/ontology/objects/ForestrySite.ts",
+      "sha256": "bea9cc69815708b570ac63b5f5a8231d66f359b9742c72f550dec4d79974fc9c"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "632b18a2864980b8f99ee65340c44800239fd10852be001ddb882f8740c1c507"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyAuditEntry.ts",
+      "sha256": "9437d843446ead30c762d99d5334cf7ac8512459868ca8dbd0d1f772a41a9629"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrder.ts",
+      "sha256": "2b25706e67ac66892e82839c4016bd458b87d93d35de146c81cdcc43a2bb9a5a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

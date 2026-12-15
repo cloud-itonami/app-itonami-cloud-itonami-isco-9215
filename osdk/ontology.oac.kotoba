@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-9215
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.forestrysiteschedulinglogistics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-9215")
+  (:iri-base "https://itonami.cloud/ns/forestry-site-scheduling-logistics#")
+
+  (class :forestry-site-scheduling-logistics/ForestrySite
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-site-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :forestry-site-scheduling-logistics/siteId)
+    (:required [:forestry-site-scheduling-logistics/siteId :forestry-site-scheduling-logistics/siteName :forestry-site-scheduling-logistics/regionCode :forestry-site-scheduling-logistics/terrainHazardLevel :forestry-site-scheduling-logistics/lastInspection :forestry-site-scheduling-logistics/isActive :forestry-site-scheduling-logistics/decisionId])
+    (:invariant "A governor decision must never commit when terrainHazardLevel exceeds 3 without prior human approval.")
+    (:meaning "governor"))
+
+  (class :forestry-site-scheduling-logistics/CrewRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-site-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :forestry-site-scheduling-logistics/crewId)
+    (:required [:forestry-site-scheduling-logistics/crewId :forestry-site-scheduling-logistics/crewName :forestry-site-scheduling-logistics/headcount :forestry-site-scheduling-logistics/certificationLevel :forestry-site-scheduling-logistics/shiftStart :forestry-site-scheduling-logistics/shiftEnd :forestry-site-scheduling-logistics/siteId])
+    (:invariant "Advisor output must include a terrain-hazard mitigation recommendation for every site with hazardLevel >= 2.")
+    (:meaning "advisor"))
+
+  (class :forestry-site-scheduling-logistics/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-site-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :forestry-site-scheduling-logistics/orderId)
+    (:required [:forestry-site-scheduling-logistics/orderId :forestry-site-scheduling-logistics/itemDescription :forestry-site-scheduling-logistics/quantity :forestry-site-scheduling-logistics/unitCost :forestry-site-scheduling-logistics/estimatedDelivery :forestry-site-scheduling-logistics/isFulfilled :forestry-site-scheduling-logistics/siteId])
+    (:invariant "An actor run must traverse at minimum intake → advise → govern before reaching decide; no state may be skipped.")
+    (:meaning "actor"))
+
+  (class :forestry-site-scheduling-logistics/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-site-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :forestry-site-scheduling-logistics/decisionId)
+    (:required [:forestry-site-scheduling-logistics/decisionId :forestry-site-scheduling-logistics/decisionState :forestry-site-scheduling-logistics/governorRationale :forestry-site-scheduling-logistics/requiresApproval :forestry-site-scheduling-logistics/decidedAt :forestry-site-scheduling-logistics/escalationLevel :forestry-site-scheduling-logistics/runId])
+    (:invariant "Every supply order linked to an active site must have a fulfillment status within 72 hours of estimatedDelivery.")
+    (:meaning "ledger"))
+
+  (class :forestry-site-scheduling-logistics/ActorRun
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-site-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :forestry-site-scheduling-logistics/runId)
+    (:required [:forestry-site-scheduling-logistics/runId :forestry-site-scheduling-logistics/currentState :forestry-site-scheduling-logistics/startedAt :forestry-site-scheduling-logistics/completedAt :forestry-site-scheduling-logistics/isOk :forestry-site-scheduling-logistics/retryCount])
+    (:invariant "Audit entries are append-only; no entry may be modified or deleted after creation, ensuring immutable worker-safety records.")
+    (:meaning "audit-ledger"))
+
+  (class :forestry-site-scheduling-logistics/SafetyAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-site-scheduling-logistics/DomainGovernedArtifact])
+    (:primary-key :forestry-site-scheduling-logistics/auditId)
+    (:required [:forestry-site-scheduling-logistics/auditId :forestry-site-scheduling-logistics/observationType :forestry-site-scheduling-logistics/severity :forestry-site-scheduling-logistics/reportedBy :forestry-site-scheduling-logistics/reportedAt :forestry-site-scheduling-logistics/isResolved :forestry-site-scheduling-logistics/crewId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit ledger entry recording safety observations or incidents at a forestry site."))
+
+  (relation :forestry-site-scheduling-logistics/siteHasCrew
+    (:from :forestry-site-scheduling-logistics/ForestrySite)
+    (:to :forestry-site-scheduling-logistics/CrewRecord)
+    (:foreign-key :forestry-site-scheduling-logistics/siteId))
+
+  (relation :forestry-site-scheduling-logistics/siteHasSupplyOrder
+    (:from :forestry-site-scheduling-logistics/ForestrySite)
+    (:to :forestry-site-scheduling-logistics/SupplyOrder)
+    (:foreign-key :forestry-site-scheduling-logistics/siteId))
+
+  (relation :forestry-site-scheduling-logistics/actorRunProducedDecision
+    (:from :forestry-site-scheduling-logistics/ActorRun)
+    (:to :forestry-site-scheduling-logistics/GovernorDecision)
+    (:foreign-key :forestry-site-scheduling-logistics/runId))
+
+  (relation :forestry-site-scheduling-logistics/crewRecordHasAuditEntry
+    (:from :forestry-site-scheduling-logistics/CrewRecord)
+    (:to :forestry-site-scheduling-logistics/SafetyAuditEntry)
+    (:foreign-key :forestry-site-scheduling-logistics/crewId))
+
+  (relation :forestry-site-scheduling-logistics/governorDecisionLinkedToSite
+    (:from :forestry-site-scheduling-logistics/GovernorDecision)
+    (:to :forestry-site-scheduling-logistics/ForestrySite)
+    (:foreign-key :forestry-site-scheduling-logistics/decisionId))
+
+  (action :forestry-site-scheduling-logistics/assign-crew-to-site
+    (:target :forestry-site-scheduling-logistics/CrewRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a crew record to a forestry site for scheduling and logistics coordination."))
+
+  (action :forestry-site-scheduling-logistics/create-supply-order
+    (:target :forestry-site-scheduling-logistics/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new supply order for materials or equipment needed at a forestry site."))
+
+  (action :forestry-site-scheduling-logistics/initiate-actor-run
+    (:target :forestry-site-scheduling-logistics/ActorRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new ForestrySiteActor state-graph run (intake → advise → govern → decide → commit)."))
+
+  (action :forestry-site-scheduling-logistics/record-safety-observation
+    (:target :forestry-site-scheduling-logistics/SafetyAuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a safety observation or incident into the immutable audit ledger."))
+
+  (action :forestry-site-scheduling-logistics/approve-governor-decision
+    (:target :forestry-site-scheduling-logistics/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a governor decision that requires human-in-the-loop sign-off before commit."))
+
+)
